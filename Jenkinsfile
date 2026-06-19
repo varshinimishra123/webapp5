@@ -21,14 +21,13 @@ pipeline {
 
         stage('Archive') {
             steps {
-                archiveArtifacts artifacts: 'target/*.war',
-                fingerprint: true
+               sh 'mvn test'
             }
         }
 
         stage('Deploy') {
             steps {
-                sh 'cd ansible && ansible-playbook -i inventory deploy.yml'
+                sh 'mvn test'
             }
         }
     }
